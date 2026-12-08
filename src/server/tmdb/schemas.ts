@@ -105,22 +105,98 @@ export const regionListSchema = z.object({
 
 const offers = z.array(provider).default([]);
 
+const offersByRegion = z.record(
+  z.string(),
+  z.object({
+    link: z.string().nullish(),
+    flatrate: offers,
+    free: offers,
+    ads: offers,
+    rent: offers,
+    buy: offers,
+  }),
+);
+
 export const titleProvidersSchema = z.object({
   id: z.number().int(),
-  results: z.record(
-    z.string(),
-    z.object({
-      link: z.string().nullish(),
-      flatrate: offers,
-      free: offers,
-      ads: offers,
-      rent: offers,
-      buy: offers,
-    }),
-  ),
+  results: offersByRegion,
 });
 
-export type TmdbRegionOffers = z.output<typeof titleProvidersSchema>["results"][string];
+export type TmdbRegionOffers = z.output<typeof offersByRegion>[string];
+
+export const genreListSchema = z.object({
+  genres: lenientArray(z.object({ id: z.number().int(), name: z.string() })),
+});
+
+/* ---------- Title details (one request via append_to_response) ---------- */
+
+const credits = z
+  .object({
+    cast: lenientArray(
+      z.object({
+        id: z.number().int(),
+        name: z.string(),
+        character: z.string().nullish(),
+        profile_path: z.string().nullish(),
+        order: z.number().int().default(Number.MAX_SAFE_INTEGER),
+      }),
+    ).default([]),
+    crew: lenientArray(z.object({ id: z.number().int(), name: z.string(), job: z.string() })).default([]),
+  })
+  .default({ cast: [], crew: [] });
+
+const videos = z
+  .object({
+    results: lenientArray(
+      z.object({
+        key: z.string(),
+        name: z.string(),
+        site: z.string(),
+        type: z.string(),
+        official: z.boolean().default(false),
+        iso_639_1: z.string().nullish(),
+      }),
+    ).default([]),
+  })
+  .default({ results: [] });
+
+const detailsExtras = {
+  tagline: z.string().nullish(),
+  genres: lenientArray(z.object({ id: z.number().int(), name: z.string() })).default([]),
+  credits,
+  videos,
+  "watch/providers": z.object({ results: offersByRegion }).default({ results: {} }),
+};
+
+export const movieDetailsSchema = movieSummary.extend({
+  ...detailsExtras,
+  runtime: z.number().int().nullish(),
+  release_dates: z
+    .object({
+      results: lenientArray(
+        z.object({
+          iso_3166_1: z.string(),
+          release_dates: z.array(z.object({ certification: z.string().default(""), type: z.number().int() })),
+        }),
+      ),
+    })
+    .default({ results: [] }),
+  recommendations: paginated(movieSummary).nullish(),
+});
+
+export const tvDetailsSchema = tvSummary.extend({
+  ...detailsExtras,
+  episode_run_time: z.array(z.number().int()).default([]),
+  number_of_seasons: z.number().int().nullish(),
+  created_by: lenientArray(z.object({ id: z.number().int(), name: z.string() })).default([]),
+  content_ratings: z
+    .object({ results: lenientArray(z.object({ iso_3166_1: z.string(), rating: z.string().default("") })) })
+    .default({ results: [] }),
+  recommendations: paginated(tvSummary).nullish(),
+});
+
+export type TmdbMovieDetails = z.output<typeof movieDetailsSchema>;
+export type TmdbTvDetails = z.output<typeof tvDetailsSchema>;
 
 /** Error body TMDB returns on failures, e.g. `{ status_code: 7, status_message: "Invalid API key" }`. */
 export const errorBodySchema = z.object({

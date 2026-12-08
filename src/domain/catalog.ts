@@ -59,6 +59,43 @@ export interface Region {
   nativeName: string;
 }
 
+export interface Genre {
+  id: number;
+  name: string;
+}
+
+export interface Person {
+  id: number;
+  name: string;
+}
+
+export interface CastMember extends Person {
+  character: string | null;
+  profilePath: string | null;
+}
+
+export interface Trailer {
+  /** YouTube video key. */
+  key: string;
+  name: string;
+}
+
+export interface TitleDetails extends TitleSummary {
+  tagline: string | null;
+  genres: Genre[];
+  runtimeMinutes: number | null;
+  /** TV only. */
+  seasons: number | null;
+  /** Age rating for the requested region, e.g. "14" (BR) or "PG-13" (US). */
+  certification: string | null;
+  /** Directors for movies, creators for TV shows. */
+  creators: Person[];
+  cast: CastMember[];
+  trailer: Trailer | null;
+  availability: Availability;
+  recommendations: TitleSummary[];
+}
+
 /** Where a single title can be watched in a single region. */
 export interface Availability {
   region: RegionCode;

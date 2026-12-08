@@ -1,5 +1,6 @@
 import type {
   Availability,
+  Genre,
   MediaType,
   MonetizationType,
   Page,
@@ -7,16 +8,20 @@ import type {
   Region,
   RegionCode,
   SortOption,
+  TitleDetails,
   TitleSummary,
 } from "@/domain/catalog";
 import type { QueryParams, TmdbClient } from "./client";
-import { mapAvailability, mapMovie, mapPage, mapProvider, mapTv } from "./mappers";
+import { mapAvailability, mapMovie, mapMovieDetails, mapPage, mapProvider, mapTv, mapTvDetails } from "./mappers";
 import {
+  genreListSchema,
+  movieDetailsSchema,
   movieListSchema,
   multiSearchSchema,
   providerListSchema,
   regionListSchema,
   titleProvidersSchema,
+  tvDetailsSchema,
   tvListSchema,
 } from "./schemas";
 
@@ -124,6 +129,39 @@ export function createTmdbApi(client: TmdbClient) {
           nativeName: region.native_name,
         }))
         .sort((a, b) => a.englishName.localeCompare(b.englishName));
+    },
+
+    /**
+     * Full details for one title in one region: credits, trailer, age rating,
+     * availability and recommendations, fetched in a single TMDB request.
+     */
+    async details(
+      mediaType: MediaType,
+      id: number,
+      options: { region: RegionCode; language?: string },
+    ): Promise<TitleDetails> {
+      const { region, language } = options;
+      const videoLanguages = [...new Set([language?.split("-")[0], "en"].filter(Boolean)), "null"].join(",");
+      const common = { language, include_video_language: videoLanguages };
+
+      if (mediaType === "movie") {
+        const raw = await client.get(`/movie/${id}`, movieDetailsSchema, {
+          ...common,
+          append_to_response: "credits,videos,recommendations,watch/providers,release_dates",
+        });
+        return mapMovieDetails(raw, region, language);
+      }
+
+      const raw = await client.get(`/tv/${id}`, tvDetailsSchema, {
+        ...common,
+        append_to_response: "credits,videos,recommendations,watch/providers,content_ratings",
+      });
+      return mapTvDetails(raw, region, language);
+    },
+
+    async genres(mediaType: MediaType, language?: string): Promise<Genre[]> {
+      const raw = await client.get(`/genre/${mediaType}/list`, genreListSchema, { language });
+      return raw.genres;
     },
 
     /** Where one title can be watched in one region. Empty offers when it is not available there. */

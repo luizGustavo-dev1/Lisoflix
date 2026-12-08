@@ -66,7 +66,7 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 ## Ordem de construção
 
 1. ✅ **Base:** projeto, lint, formatação, CI, camada para falar com o TMDB com tipos e validação, testes com MSW.
-2. **API v1:** `discover`, `search`, `title/:id`, `providers`, `regions`, com cache e documentação OpenAPI.
+2. ✅ **API v1:** `discover`, `search`, `title/:id`, `providers`, `regions`, com cache e documentação OpenAPI.
 3. **Telas principais:** Home, Explorar (filtros na URL, rolagem infinita), Detalhe, Busca.
 4. **Identidade visual (letreiro de cinema):** design system, cards-ingresso, cor do pôster, transições.
 5. **Radar:** schema no banco, tarefa diária, cálculo do que entrou e saiu, tela do painel.

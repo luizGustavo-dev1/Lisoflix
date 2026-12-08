@@ -1,6 +1,6 @@
 # Lisoflix — Plano do projeto
 
-> Nome do app: **Lisoflix**.
+> Nome: **Lisoflix**. Plataforma: **somente web**, responsiva (funciona bem no celular pelo navegador), sem app nativo.
 > Catálogo de filmes e séries disponíveis em streaming, em vários países, usando a API do TMDB.
 
 ## Objetivo
@@ -44,13 +44,15 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 6. **Radar:** o que entrou e saiu por streaming e por país.
 7. **Meus streamings:** o visitante marca os serviços que assina e o catálogo inteiro passa a mostrar só o que ele pode assistir. Fica salvo no navegador, sem login.
 
-**Fora do MVP:** contas, listas, avaliações, social, app mobile, alertas por e-mail.
+**Fora do MVP:** contas, listas, avaliações, social, alertas por e-mail.
+
+**Fora do projeto:** app mobile nativo. O Lisoflix é só uma aplicação web.
 
 ## Stack
 
 | Camada           | Escolha                                                             | Por quê                                                  |
 | ---------------- | ------------------------------------------------------------------- | -------------------------------------------------------- |
-| App              | Next.js (App Router, Cache Components) + TypeScript                 | Front e back num projeto só; chave protegida no servidor |
+| Aplicação web    | Next.js (App Router, Cache Components) + TypeScript                 | Front e back num projeto só; chave protegida no servidor |
 | UI               | Tailwind CSS + componentes próprios                                 | Identidade original, sem cara de template                |
 | API própria      | Rotas `/api/v1/*` validadas com Zod e documentação OpenAPI          | Design de API com contrato claro                         |
 | Banco            | Postgres (Neon) + Drizzle ORM                                       | Fotos diárias do Radar; migrations versionadas           |
@@ -60,7 +62,6 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 | i18n             | next-intl (PT/EN)                                                   | Recrutadores de fora                                     |
 | Testes           | Vitest + MSW (TMDB simulado) + Playwright (ponta a ponta)           | Testes rodam sem depender da API real                    |
 | CI/CD            | GitHub Actions (lint, tipos, testes, build, Lighthouse CI) + Vercel | Preview a cada pull request                              |
-| Mobile (fase 2)  | Expo consumindo a mesma `/api/v1`                                   | O app mobile é cliente da própria API                    |
 
 ## Ordem de construção
 

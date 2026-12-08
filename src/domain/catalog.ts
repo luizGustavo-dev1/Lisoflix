@@ -1,9 +1,8 @@
 /**
  * Domain model for the catalog.
  *
- * These types are what the rest of the app (API routes, UI, the future
- * mobile client) talks in. They are deliberately decoupled from TMDB's
- * wire format: TMDB uses different field names for movies and TV shows,
+ * These types are what the rest of the app (API routes, UI) talks in. They
+ * are deliberately decoupled from TMDB's wire format: TMDB uses different field names for movies and TV shows,
  * snake_case, empty strings for missing dates, etc. The mapping lives in
  * `src/server/tmdb/mappers.ts`, so a change on TMDB's side touches one file.
  */

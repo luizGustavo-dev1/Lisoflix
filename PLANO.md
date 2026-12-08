@@ -50,18 +50,18 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 
 ## Stack
 
-| Camada           | Escolha                                                             | Por quê                                                  |
-| ---------------- | ------------------------------------------------------------------- | -------------------------------------------------------- |
-| Aplicação web    | Next.js (App Router, Cache Components) + TypeScript                 | Front e back num projeto só; chave protegida no servidor |
-| UI               | Tailwind CSS + componentes próprios                                 | Identidade original, sem cara de template                |
-| API própria      | Rotas `/api/v1/*` validadas com Zod e documentação OpenAPI          | Design de API com contrato claro                         |
-| Banco            | Postgres (Neon) + Drizzle ORM                                       | Fotos diárias do Radar; migrations versionadas           |
-| Tarefa agendada  | Vercel Schedules                                                    | Sincronização diária do Radar                            |
-| Cache            | `use cache` + `cacheLife`/`cacheTag` + cabeçalhos de CDN            | Rapidez e proteção do limite do TMDB                     |
-| Dados no cliente | TanStack Query                                                      | Rolagem infinita e filtros sem recarregar                |
-| i18n             | next-intl (PT/EN)                                                   | Recrutadores de fora                                     |
-| Testes           | Vitest + MSW (TMDB simulado) + Playwright (ponta a ponta)           | Testes rodam sem depender da API real                    |
-| CI/CD            | GitHub Actions (lint, tipos, testes, build, Lighthouse CI) + Vercel | Preview a cada pull request                              |
+| Camada           | Escolha                                                              | Por quê                                                  |
+| ---------------- | -------------------------------------------------------------------- | -------------------------------------------------------- |
+| Aplicação web    | Next.js (App Router, Cache Components) + TypeScript                  | Front e back num projeto só; chave protegida no servidor |
+| UI               | Tailwind CSS + componentes próprios                                  | Identidade original, sem cara de template                |
+| API própria      | Rotas `/api/v1/*` validadas com Zod e documentação OpenAPI           | Design de API com contrato claro                         |
+| Banco            | Postgres (Neon) + Drizzle ORM                                        | Fotos diárias do Radar; migrations versionadas           |
+| Tarefa agendada  | Vercel Schedules                                                     | Sincronização diária do Radar                            |
+| Cache            | `use cache` + `cacheLife`/`cacheTag` + cabeçalhos de CDN             | Rapidez e proteção do limite do TMDB                     |
+| Dados no cliente | TanStack Query                                                       | Rolagem infinita e filtros sem recarregar                |
+| i18n             | Dicionários próprios (PT/EN) com tipos + `next/root-params`          | Recrutadores de fora                                     |
+| Testes           | Vitest + MSW (TMDB simulado) + Playwright (ponta a ponta)            | Testes rodam sem depender da API real                    |
+| CI/CD            | GitHub Actions (segredos, lint, tipos, testes, build + E2E) + Vercel | Preview a cada pull request                              |
 
 ## Ordem de construção
 
@@ -72,7 +72,7 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 5. ✅ **Radar:** schema no banco (Postgres + Drizzle; PGlite local, Neon em produção), tarefa diária, cálculo do que entrou e saiu, tela do painel.
 6. ✅ **Meus streamings:** filtro pessoal salvo no navegador (sem conta), atalho "Só os meus streamings" no Explorar e destaque "Você assina" na página do título.
 7. ✅ **Acabamento:** carregamento, vazio, erro, acessibilidade (axe sem violações graves), testes ponta a ponta (Playwright, desktop e celular, TMDB simulado), robots e sitemap. Lighthouse local: desktop 93–100; celular 88–100 com CPU calibrada (o limite é a imagem vinda do CDN do TMDB em 4G simulado). Medir de novo no PageSpeed Insights depois do deploy.
-8. **Vitrine:** README com GIF, diagrama de arquitetura, decisões técnicas, créditos ao TMDB e ao JustWatch.
+8. ✅ **Vitrine:** README com GIF, diagrama de arquitetura, decisões técnicas, créditos ao TMDB e ao JustWatch.
 
 ## Riscos
 

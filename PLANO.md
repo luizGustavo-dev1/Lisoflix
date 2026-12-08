@@ -71,7 +71,7 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 4. ✅ **Identidade visual (letreiro de cinema):** design system, cards-ingresso, cor do pôster, transições.
 5. ✅ **Radar:** schema no banco (Postgres + Drizzle; PGlite local, Neon em produção), tarefa diária, cálculo do que entrou e saiu, tela do painel.
 6. ✅ **Meus streamings:** filtro pessoal salvo no navegador (sem conta), atalho "Só os meus streamings" no Explorar e destaque "Você assina" na página do título.
-7. ✅ **Acabamento:** carregamento, vazio, erro, acessibilidade (axe sem violações graves), testes ponta a ponta (Playwright, desktop e celular, TMDB simulado), robots e sitemap. Lighthouse local: desktop 93–100; celular 88–100 com CPU calibrada (o limite é a imagem vinda do CDN do TMDB em 4G simulado). Medir de novo no PageSpeed Insights depois do deploy.
+7. ✅ **Acabamento:** carregamento, vazio, erro, acessibilidade (axe sem violações graves), testes ponta a ponta (Playwright, desktop e celular, TMDB simulado), robots e sitemap. Lighthouse local: desktop 93–100; celular 88–100 com CPU calibrada (o limite é a imagem vinda do CDN do TMDB em 4G simulado). PageSpeed Insights em produção: 100 em todas as categorias.
 8. ✅ **Vitrine:** README com GIF, diagrama de arquitetura, decisões técnicas, créditos ao TMDB e ao JustWatch.
 9. ✅ **Deploy:** Vercel + Neon, coleta diária do Radar agendada na Vercel (primeira coleta em 08/12/2026: 26.952 títulos). No ar em https://lisoflix-qukd.vercel.app
 

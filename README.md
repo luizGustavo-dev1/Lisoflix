@@ -112,7 +112,7 @@ The TMDB token never leaves the server. Pages and the public API call the same c
 - **23 end-to-end tests** (Playwright), on desktop and on a phone, against a **production build** wired to a local TMDB mock. They cover filters in the URL, infinite scroll, My services, search, trailer, 404 and language switching.
 - **Accessibility**: every main page is scanned with **axe** for WCAG 2.2 AA in the e2e suite. Also: keyboard focus styles, skip link, labelled regions and dialogs, reduced motion.
 - **CI** on every push: secret scan, lint, type check, formatting, unit tests, then build and end-to-end tests. The build in CI runs against the mock, so **CI needs no secrets**.
-- **Lighthouse** (local production build): accessibility, best practices and SEO at 100. Performance 93–100 on desktop and 88–100 on simulated mobile, where the limit is the poster loading from TMDB's CDN on slow 4G.
+- **PageSpeed Insights** (production): 100 in performance, accessibility, best practices and SEO.
 - **Secrets**: the token lives only in `.env.local` / Vercel. `npm run check` fails if anything that looks like a credential is tracked.
 
 ## Run it locally

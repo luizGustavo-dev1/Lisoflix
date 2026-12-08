@@ -1,7 +1,7 @@
 "use client";
 
-import { useInfiniteQuery } from "@tanstack/react-query";
-import { useEffect, useMemo, useRef, type ReactNode } from "react";
+import { QueryClient, QueryClientProvider, useInfiniteQuery } from "@tanstack/react-query";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useApp } from "@/components/app-context";
 import type { Page, TitleSummary } from "@/domain/catalog";
 import { plural } from "@/i18n/format";
@@ -24,23 +24,44 @@ async function fetchPage(endpoint: string, page: number, signal: AbortSignal): P
   return response.json();
 }
 
+/*
+ * Only this grid fetches on the client, so the query client lives here rather
+ * than in the root layout: pages without it do not download TanStack Query.
+ * One client per browser tab (so pages already loaded survive a filter change
+ * and back), but a fresh one per server render so requests never share state.
+ */
+const QUERY_DEFAULTS = { queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 } };
+let browserClient: QueryClient | undefined;
+
+function getQueryClient(): QueryClient {
+  if (typeof window === "undefined") return new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+  browserClient ??= new QueryClient({ defaultOptions: QUERY_DEFAULTS });
+  return browserClient;
+}
+
+type GridProps = {
+  endpoint: string;
+  initialPage: Page<TitleSummary>;
+  empty: ReactNode;
+  wide?: boolean;
+};
+
 /**
  * A grid of ticket cards that starts from a server-rendered first page and
  * keeps loading from the public API as the visitor scrolls.
  *
  * `endpoint` is an `/api/v1` URL without the `page` parameter.
  */
-export function InfiniteTitleGrid({
-  endpoint,
-  initialPage,
-  empty,
-  wide = false,
-}: {
-  endpoint: string;
-  initialPage: Page<TitleSummary>;
-  empty: ReactNode;
-  wide?: boolean;
-}) {
+export function InfiniteTitleGrid(props: GridProps) {
+  const [client] = useState(getQueryClient);
+  return (
+    <QueryClientProvider client={client}>
+      <Grid {...props} />
+    </QueryClientProvider>
+  );
+}
+
+function Grid({ endpoint, initialPage, empty, wide = false }: GridProps) {
   const { dict, base, intlLocale } = useApp();
   const sentinel = useRef<HTMLButtonElement>(null);
 
@@ -87,9 +108,10 @@ export function InfiniteTitleGrid({
 
   return (
     <>
-      <p className="text-muted mb-5 font-mono text-xs tracking-widest uppercase" aria-live="polite">
+      {/* A heading, so the card titles (h3) sit under an h2 even when the filter sidebar is hidden. */}
+      <h2 className="text-muted mb-5 font-mono text-xs font-normal tracking-widest uppercase" aria-live="polite">
         {plural(dict.explore.results, total, intlLocale)}
-      </p>
+      </h2>
       <ul className={wide ? GRID_WIDE : GRID}>
         {titles.map((title, index) => (
           <li key={`${title.mediaType}-${title.id}`}>

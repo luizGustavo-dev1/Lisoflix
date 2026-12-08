@@ -1,9 +1,12 @@
 import type { Metadata, Viewport } from "next";
+import { preconnect } from "react-dom";
 import { AppProviders } from "@/components/app-context";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { LOCALES, PRERENDERED } from "@/i18n/config";
 import { getDictionary, getRequestContext } from "@/i18n/server";
+import { TMDB_IMAGE_BASE } from "@/lib/tmdb-image-loader";
+import { SITE_URL } from "@/lib/site-url";
 import { fontVariables } from "../fonts";
 import "../globals.css";
 
@@ -14,7 +17,7 @@ export async function generateStaticParams() {
 export async function generateMetadata(): Promise<Metadata> {
   const [ctx, dict] = await Promise.all([getRequestContext(), getDictionary()]);
   return {
-    metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+    metadataBase: new URL(SITE_URL),
     title: { default: `Lisoflix — ${dict.meta.tagline}`, template: "%s · Lisoflix" },
     description: dict.meta.description,
     applicationName: "Lisoflix",
@@ -32,6 +35,8 @@ export const viewport: Viewport = {
 
 export default async function RootLayout({ children }: LayoutProps<"/[lang]">) {
   const [ctx, dict] = await Promise.all([getRequestContext(), getDictionary()]);
+  // Every poster comes from TMDB's CDN: open that connection before the first <img> is parsed.
+  preconnect(new URL(TMDB_IMAGE_BASE).origin);
 
   return (
     <html lang={ctx.intlLocale} className={`${fontVariables} antialiased`}>

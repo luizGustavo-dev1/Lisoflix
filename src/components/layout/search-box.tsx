@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useRef, useState, useTransition } from "react";
+import { useEffect, useId, useRef, useState, useTransition } from "react";
 import { useApp } from "@/components/app-context";
 import { routes } from "@/lib/routes";
 
@@ -22,6 +22,8 @@ export function SearchBox() {
   const [value, setValue] = useState(onSearchPage ? (searchParams.get("q") ?? "") : "");
   const [pending, startTransition] = useTransition();
   const input = useRef<HTMLInputElement>(null);
+  // The header renders one box for mobile and one for desktop: ids must differ.
+  const inputId = useId();
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export function SearchBox() {
         go(value, onSearchPage ? "replace" : "push");
       }}
     >
-      <label htmlFor="global-search" className="sr-only">
+      <label htmlFor={inputId} className="sr-only">
         {dict.nav.search}
       </label>
       <svg
@@ -71,7 +73,7 @@ export function SearchBox() {
       </svg>
       <input
         ref={input}
-        id="global-search"
+        id={inputId}
         type="search"
         enterKeyHint="search"
         autoComplete="off"

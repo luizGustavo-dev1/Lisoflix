@@ -1,4 +1,4 @@
-import type { Provider, TitleSummary } from "@/domain/catalog";
+import type { TitleSummary } from "@/domain/catalog";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 import { routes } from "@/lib/routes";
 import { Rail } from "@/components/ui/rail";
@@ -12,13 +12,11 @@ export function TitleRail({
   titles,
   base,
   dict,
-  provider,
 }: {
   label: string;
   titles: TitleSummary[];
   base: string;
   dict: Dictionary;
-  provider?: Provider | null;
 }) {
   return (
     <Rail label={label} previous={dict.common.previous} next={dict.common.next}>
@@ -27,7 +25,6 @@ export function TitleRail({
           <TicketCard
             title={title}
             href={routes.title(base, title.mediaType, title.id)}
-            provider={provider}
             typeLabel={title.mediaType === "movie" ? dict.common.movie : dict.common.tv}
             sizes={SIZES}
           />

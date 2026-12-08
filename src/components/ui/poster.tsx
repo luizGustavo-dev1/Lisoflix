@@ -23,7 +23,15 @@ export function Poster({
   return (
     <div className={`bg-ink-3 relative aspect-[2/3] overflow-hidden ${className}`}>
       {path ? (
-        <Image src={path} alt="" fill sizes={sizes} priority={priority} className="object-cover" />
+        <Image
+          src={path}
+          alt=""
+          fill
+          sizes={sizes}
+          preload={priority}
+          fetchPriority={priority ? "high" : undefined}
+          className="object-cover"
+        />
       ) : (
         <div className="flex h-full items-center justify-center p-3 text-center">
           <span className="marquee-text text-paper-dim/70 text-xl break-words">{title}</span>

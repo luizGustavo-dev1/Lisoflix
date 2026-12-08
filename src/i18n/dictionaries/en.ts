@@ -5,9 +5,9 @@
  */
 const en = {
   meta: {
-    tagline: "What's showing on streaming, wherever you are.",
+    tagline: "What's showing on streaming in Brazil.",
     description:
-      "Movies and TV shows available on Netflix, Prime Video, Disney+, Max and more in Brazil, with what arrived and left this week.",
+      "Movies and TV shows available on Netflix, Prime Video, Disney+, HBO Max and more in Brazil, with what arrived and left this week.",
   },
   nav: {
     home: "Home",

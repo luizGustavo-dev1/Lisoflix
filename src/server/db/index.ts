@@ -16,7 +16,8 @@ import * as schema from "./schema";
 export type Db = PgDatabase<PgQueryResultHKT, typeof schema>;
 
 const MIGRATIONS = path.join(process.cwd(), "drizzle");
-const LOCAL_DATA_DIR = path.join(process.cwd(), ".data", "pglite");
+// Overridable so end-to-end tests run against their own, empty database.
+const LOCAL_DATA_DIR = process.env.PGLITE_DATA_DIR ?? path.join(process.cwd(), ".data", "pglite");
 
 let instance: Promise<Db> | undefined;
 

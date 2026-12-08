@@ -100,8 +100,10 @@ export default async function TitlePage({ params }: Props) {
             src={title.backdropPath}
             alt=""
             fill
-            priority
-            sizes="(min-width: 1200px) 1200px, 100vw"
+            preload
+            fetchPriority="high"
+            // At 30% opacity a lighter file looks the same: phones get w500.
+            sizes="(min-width: 1024px) 1200px, 50vw"
             className="-z-20 object-cover object-top opacity-30"
           />
         )}
@@ -188,7 +190,11 @@ export default async function TitlePage({ params }: Props) {
       </header>
 
       <div className="mx-auto grid max-w-7xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_400px]">
-        <div className="min-w-0 space-y-12">
+        {/* First in the page (and on phones, first on screen): it is what visitors come for. */}
+        <aside className="lg:sticky lg:top-24 lg:col-start-2 lg:row-start-1 lg:self-start">
+          <WhereToWatch availability={title.availability} dict={dict} />
+        </aside>
+        <div className="min-w-0 space-y-12 lg:col-start-1 lg:row-start-1">
           {title.trailer && (
             <section aria-labelledby="trailer">
               <SectionHeading id="trailer">{dict.title.trailer}</SectionHeading>
@@ -200,19 +206,20 @@ export default async function TitlePage({ params }: Props) {
             </section>
           )}
           {title.cast.length > 0 && (
-            <section aria-labelledby="cast">
+            <section aria-labelledby="cast" className="[contain-intrinsic-size:auto_16rem] [content-visibility:auto]">
               <SectionHeading id="cast">{dict.title.cast}</SectionHeading>
               <CastRail cast={title.cast} dict={dict} />
             </section>
           )}
         </div>
-        <aside className="lg:sticky lg:top-24 lg:self-start">
-          <WhereToWatch availability={title.availability} dict={dict} />
-        </aside>
       </div>
 
       {title.recommendations.length > 0 && (
-        <section aria-labelledby="recommendations" className="mx-auto mt-16 max-w-7xl px-4 sm:px-6">
+        <section
+          aria-labelledby="recommendations"
+          // Below the fold: skip rendering work until it scrolls near.
+          className="mx-auto mt-16 max-w-7xl px-4 [contain-intrinsic-size:auto_27rem] [content-visibility:auto] sm:px-6"
+        >
           <SectionHeading id="recommendations">{dict.title.recommendations}</SectionHeading>
           <TitleRail label={dict.title.recommendations} titles={title.recommendations} base={ctx.base} dict={dict} />
         </section>

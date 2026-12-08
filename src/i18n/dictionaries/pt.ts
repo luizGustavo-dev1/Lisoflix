@@ -2,9 +2,9 @@ import type { Dictionary } from "./en";
 
 const pt: Dictionary = {
   meta: {
-    tagline: "O que está em cartaz nos streamings, onde você estiver.",
+    tagline: "O que está em cartaz nos streamings do Brasil.",
     description:
-      "Filmes e séries disponíveis na Netflix, Prime Video, Disney+, Max e outros — por país, com o que entrou e saiu nesta semana.",
+      "Filmes e séries disponíveis na Netflix, Prime Video, Disney+, HBO Max e outros no Brasil, com o que entrou e saiu nesta semana.",
   },
   nav: {
     home: "Início",

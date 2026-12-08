@@ -16,8 +16,10 @@ export function Hero({ title, base, dict }: { title: TitleDetails; base: string;
           src={title.backdropPath}
           alt=""
           fill
-          priority
-          sizes="(min-width: 1200px) 1200px, 100vw"
+          preload
+          fetchPriority="high"
+          // Dimmed under a gradient: phones get w500, dense screens w780.
+          sizes="(min-width: 1200px) 1200px, (min-width: 640px) 100vw, 60vw"
           className="-z-10 object-cover object-[center_20%] opacity-70"
         />
       )}

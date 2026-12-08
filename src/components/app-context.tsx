@@ -1,7 +1,6 @@
 "use client";
 
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { createContext, use, useState, type ReactNode } from "react";
+import { createContext, use, type ReactNode } from "react";
 import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries/en";
 
@@ -11,7 +10,7 @@ export interface AppContextValue {
   region: string;
   language: string;
   intlLocale: string;
-  /** URL prefix, e.g. "/pt/br". */
+  /** URL prefix, e.g. "/pt". */
   base: string;
   dict: Dictionary;
 }
@@ -25,18 +24,5 @@ export function useApp(): AppContextValue {
 }
 
 export function AppProviders({ value, children }: { value: AppContextValue; children: ReactNode }) {
-  const [queryClient] = useState(
-    () =>
-      new QueryClient({
-        defaultOptions: {
-          queries: { staleTime: 5 * 60_000, refetchOnWindowFocus: false, retry: 1 },
-        },
-      }),
-  );
-
-  return (
-    <QueryClientProvider client={queryClient}>
-      <AppContext value={value}>{children}</AppContext>
-    </QueryClientProvider>
-  );
+  return <AppContext value={value}>{children}</AppContext>;
 }

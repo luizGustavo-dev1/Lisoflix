@@ -29,8 +29,9 @@ export function Rail({
         start: element.scrollLeft <= 4,
         end: element.scrollLeft + element.clientWidth >= element.scrollWidth - 4,
       });
-    update();
     element.addEventListener("scroll", update, { passive: true });
+    // Its first callback runs after layout, so measuring here never forces a
+    // synchronous layout while the page hydrates.
     const observer = new ResizeObserver(update);
     observer.observe(element);
     return () => {

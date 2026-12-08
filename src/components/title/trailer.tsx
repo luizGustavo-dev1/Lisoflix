@@ -32,7 +32,8 @@ export function Trailer({ videoKey, name, playLabel }: { videoKey: string; name:
             src={`https://i.ytimg.com/vi/${videoKey}/hqdefault.jpg`}
             alt=""
             fill
-            sizes="(min-width: 1024px) 640px, 100vw"
+            // YouTube serves one fixed size; skip the TMDB loader and srcset.
+            unoptimized
             className="object-cover opacity-80 transition-opacity group-hover:opacity-100"
           />
           <span className="text-ink relative flex size-18 items-center justify-center rounded-full bg-[var(--tint)] shadow-[0_0_40px_-4px_var(--tint)] transition-transform group-hover:scale-110">

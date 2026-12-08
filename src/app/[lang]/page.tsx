@@ -13,7 +13,13 @@ import { routes } from "@/lib/routes";
 import { discoverTitles, getProviders, getTitleDetails } from "@/server/catalog";
 
 const PROVIDER_ROWS = 5;
-const ROW_LENGTH = 18;
+/**
+ * Rows below the fold skip style, layout and paint until they near the
+ * viewport; the intrinsic size (about one rail) keeps the scrollbar honest.
+ */
+const LAZY_ROW = "[content-visibility:auto] [contain-intrinsic-size:auto_27rem]";
+// Enough to fill two screens of a rail; "See all" opens the full list in Explore.
+const ROW_LENGTH = 12;
 
 /** Movies and shows on one service, interleaved by popularity. */
 async function popularOn(ctx: RequestContext, providerId: number): Promise<TitleSummary[]> {
@@ -49,7 +55,8 @@ async function ProviderRow({ ctx, dict, provider }: { ctx: RequestContext; dict:
       >
         {label}
       </SectionHeading>
-      <TitleRail label={label} titles={titles} base={ctx.base} dict={dict} provider={provider} />
+      {/* The row heading already shows the service logo; cards keep their ticket serial. */}
+      <TitleRail label={label} titles={titles} base={ctx.base} dict={dict} />
     </section>
   );
 }
@@ -134,16 +141,18 @@ export default async function HomePage() {
 
       <div className="mx-auto max-w-7xl space-y-14 px-4 pt-6 sm:px-6">
         {featured.map((provider, index) => (
-          <div key={provider.id} className="space-y-14">
+          <div key={provider.id} className={index === 0 ? "space-y-14" : `space-y-14 ${LAZY_ROW}`}>
             <Suspense fallback={<RowFallback />}>
               <ProviderRow ctx={ctx} dict={dict} provider={provider} />
             </Suspense>
             {index === 1 && <RadarTeaser ctx={ctx} dict={dict} />}
           </div>
         ))}
-        <Suspense fallback={<RowFallback />}>
-          <TopRatedRow ctx={ctx} dict={dict} />
-        </Suspense>
+        <div className={LAZY_ROW}>
+          <Suspense fallback={<RowFallback />}>
+            <TopRatedRow ctx={ctx} dict={dict} />
+          </Suspense>
+        </div>
       </div>
     </>
   );

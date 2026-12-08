@@ -88,8 +88,8 @@ const en = {
     buy: "Buy",
   },
   title: {
-    whereToWatch: "Where to watch in Brazil",
-    notAvailable: "Not available on streaming in Brazil right now.",
+    whereToWatch: "Where to watch",
+    notAvailable: "Not available on streaming right now.",
     justWatch: "Offers by JustWatch",
     trailer: "Trailer",
     playTrailer: "Play trailer: {name}",

@@ -85,8 +85,8 @@ const pt: Dictionary = {
     buy: "Compra",
   },
   title: {
-    whereToWatch: "Onde assistir no Brasil",
-    notAvailable: "Não está disponível nos streamings no Brasil no momento.",
+    whereToWatch: "Onde assistir",
+    notAvailable: "Não está disponível nos streamings no momento.",
     justWatch: "Ofertas por JustWatch",
     trailer: "Trailer",
     playTrailer: "Assistir trailer: {name}",

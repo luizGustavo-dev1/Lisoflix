@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   check:
-    name: Lint, types, format, tests, build
+    name: Lint, types, format, unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 15
 
@@ -43,13 +43,8 @@ jobs:
       - name: Unit tests
         run: npm test
 
-      - name: Build
-        run: npm run build
-        env:
-          NEXT_TELEMETRY_DISABLED: 1
-
   e2e:
-    name: End-to-end (Playwright, mocked TMDB)
+    name: Build + end-to-end (Playwright, mocked TMDB)
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
@@ -66,9 +61,12 @@ jobs:
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
-      # Builds and starts the app against e2e/mock-tmdb.mjs; no secrets needed.
-      - name: Run end-to-end tests
+      # The production build prerenders pages with TMDB data, so it runs here,
+      # against e2e/mock-tmdb.mjs: CI never needs the real token.
+      - name: Build and run end-to-end tests
         run: npm run test:e2e
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
 
       - name: Upload report
         if: failure()

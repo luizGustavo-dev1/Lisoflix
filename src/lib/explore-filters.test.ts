@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeFilterCount, discoverApiParams, parseExploreFilters } from "./explore-filters";
+import { activeFilterCount, discoverApiParams, isOnlyMine, parseExploreFilters, withOnlyMine } from "./explore-filters";
 import { exploreSearchParams } from "./routes";
 
 describe("parseExploreFilters", () => {
@@ -87,5 +87,23 @@ describe("discoverApiParams", () => {
       providers: "8",
       sort: "popularity",
     });
+  });
+});
+
+describe("only my services", () => {
+  const mine = [8, 337];
+
+  it("is active only when the services match the saved ones exactly", () => {
+    expect(isOnlyMine({ providers: [337, 8] }, mine)).toBe(true);
+    expect(isOnlyMine({ providers: [8] }, mine)).toBe(false);
+    expect(isOnlyMine({ providers: [8, 337, 119] }, mine)).toBe(false);
+    expect(isOnlyMine({ providers: [] }, [])).toBe(false);
+  });
+
+  it("filters to the saved services without rentals, and back", () => {
+    const base = parseExploreFilters({ genres: "18" });
+    const on = withOnlyMine(base, mine, true);
+    expect(on).toMatchObject({ providers: [8, 337], monetization: ["flatrate", "free", "ads"], genres: [18] });
+    expect(withOnlyMine(on, mine, false)).toMatchObject({ providers: [], monetization: [], genres: [18] });
   });
 });

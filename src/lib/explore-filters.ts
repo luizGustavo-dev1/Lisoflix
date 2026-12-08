@@ -83,3 +83,26 @@ export function discoverApiParams(filters: ParsedExploreFilters, language: strin
   if (filters.yearTo) params.set("yearTo", String(filters.yearTo));
   return params;
 }
+
+/** Access types a subscriber can watch without paying extra. */
+export const INCLUDED_MONETIZATION = ["flatrate", "free", "ads"] as const;
+
+/** Whether the filters show exactly the visitor's services. */
+export function isOnlyMine(filters: ExploreFilters, myServiceIds: number[]): boolean {
+  const providers = filters.providers ?? [];
+  return (
+    myServiceIds.length > 0 &&
+    providers.length === myServiceIds.length &&
+    myServiceIds.every((id) => providers.includes(id))
+  );
+}
+
+/**
+ * Turns "only my services" on (their catalogs, without rentals or purchases)
+ * or off (back to every service and access type).
+ */
+export function withOnlyMine<T extends ExploreFilters>(filters: T, myServiceIds: number[], on: boolean): T {
+  return on
+    ? { ...filters, providers: [...myServiceIds], monetization: [...INCLUDED_MONETIZATION] }
+    : { ...filters, providers: [], monetization: [] };
+}

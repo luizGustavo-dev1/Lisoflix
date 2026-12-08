@@ -4,8 +4,10 @@ import Image from "next/image";
 import { useId, useState, type ReactNode } from "react";
 import { useApp } from "@/components/app-context";
 import { MEDIA_TYPES, MONETIZATION_TYPES, SORT_OPTIONS, type Genre, type Provider } from "@/domain/catalog";
-import { format } from "@/i18n/format";
-import type { ParsedExploreFilters } from "@/lib/explore-filters";
+import { MyServicesDialog } from "@/components/my-services/my-services-dialog";
+import { format, plural } from "@/i18n/format";
+import { isOnlyMine, withOnlyMine, type ParsedExploreFilters } from "@/lib/explore-filters";
+import { useMyServices } from "@/lib/my-services";
 
 const COLLAPSED_PROVIDERS = 12;
 const RATINGS = [6, 7, 8] as const;
@@ -56,6 +58,56 @@ function Group({ title, children }: { title: string; children: ReactNode }) {
   );
 }
 
+/** Shortcut to the visitor's own services, saved in the browser. */
+function MyServicesGroup({
+  filters,
+  providers,
+  onChange,
+}: {
+  filters: ParsedExploreFilters;
+  providers: Provider[];
+  onChange: (next: ParsedExploreFilters) => void;
+}) {
+  const { dict, intlLocale } = useApp();
+  const t = dict.myServices;
+  const { ids } = useMyServices();
+  const link = "text-bulb text-sm underline-offset-4 hover:underline";
+
+  // Unknown until the browser storage is read; keep the space reserved.
+  if (ids === null) return <div className="skeleton h-9 w-48 rounded-full" />;
+
+  const empty = ids.length === 0;
+  const active = isOnlyMine(filters, ids);
+
+  // The dialog keeps the same place in the tree in both states, so picking
+  // the first service does not unmount it while it is open.
+  return (
+    <div className={empty ? "" : "flex flex-wrap items-center gap-x-4 gap-y-2"}>
+      {empty ? (
+        <p className="text-paper-dim mb-3 text-sm">{t.description}</p>
+      ) : (
+        <Chip pressed={active} onClick={() => onChange(withOnlyMine(filters, ids, !active))}>
+          <span aria-hidden className={active ? "text-bulb" : "text-muted"}>
+            ★
+          </span>
+          {t.onlyMine}
+          <span className="text-muted font-mono text-xs">{plural(t.selected, ids.length, intlLocale)}</span>
+        </Chip>
+      )}
+      <MyServicesDialog
+        providers={providers}
+        triggerClassName={
+          empty
+            ? "border-bulb text-bulb hover:bg-bulb hover:text-ink inline-flex h-10 items-center rounded-full border px-4 text-sm font-semibold transition-colors"
+            : link
+        }
+      >
+        {empty ? t.pick : t.edit}
+      </MyServicesDialog>
+    </div>
+  );
+}
+
 /**
  * Every explore filter. Changes apply immediately (the URL is the state);
  * the parent decides how to navigate.
@@ -86,6 +138,10 @@ export function FilterPanel({
 
   return (
     <div className="space-y-5">
+      <Group title={dict.myServices.title}>
+        <MyServicesGroup filters={filters} providers={providers} onChange={onChange} />
+      </Group>
+
       <Group title={t.type}>
         <div className="border-line inline-flex rounded-full border p-1" role="group" aria-label={t.type}>
           {MEDIA_TYPES.map((type) => (

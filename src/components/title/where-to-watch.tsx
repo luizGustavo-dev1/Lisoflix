@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { MONETIZATION_TYPES, type Availability } from "@/domain/catalog";
 import type { Dictionary } from "@/i18n/dictionaries/en";
+import { OfferLink } from "./offer-link";
 
 /** Offers in Brazil, grouped by access type. */
 export function WhereToWatch({ availability, dict }: { availability: Availability; dict: Dictionary }) {
@@ -25,18 +25,7 @@ export function WhereToWatch({ availability, dict }: { availability: Availabilit
                 <ul className="flex flex-wrap gap-3">
                   {providers.map((provider) => (
                     <li key={provider.id}>
-                      <a
-                        href={availability.link ?? undefined}
-                        target="_blank"
-                        rel="noreferrer"
-                        title={provider.name}
-                        className="border-line bg-ink text-paper flex items-center gap-2.5 rounded-xl border py-1.5 pr-3.5 pl-1.5 text-sm transition-colors hover:border-[var(--tint)]"
-                      >
-                        {provider.logoPath && (
-                          <Image src={provider.logoPath} alt="" width={32} height={32} className="rounded-lg" />
-                        )}
-                        {provider.name}
-                      </a>
+                      <OfferLink provider={provider} href={availability.link} />
                     </li>
                   ))}
                 </ul>

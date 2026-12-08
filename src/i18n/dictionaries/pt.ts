@@ -112,6 +112,10 @@ const pt: Dictionary = {
     none: "Nenhum serviço escolhido ainda.",
     done: "Pronto",
     onlyMine: "Só os meus streamings",
+    pick: "Escolher meus streamings",
+    selected: { zero: "Nenhum selecionado", one: "1 selecionado", other: "{count} selecionados" },
+    youSubscribe: "Você assina",
+    clear: "Limpar seleção",
   },
   radar: {
     title: "Radar de catálogo",

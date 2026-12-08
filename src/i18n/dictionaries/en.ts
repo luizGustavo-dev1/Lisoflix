@@ -114,6 +114,10 @@ const en = {
     none: "No services selected yet.",
     done: "Done",
     onlyMine: "Only my services",
+    pick: "Pick my services",
+    selected: { zero: "None selected", one: "1 selected", other: "{count} selected" },
+    youSubscribe: "You subscribe",
+    clear: "Clear selection",
   },
   radar: {
     title: "Catalog Radar",

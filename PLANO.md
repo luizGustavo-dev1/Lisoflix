@@ -70,7 +70,7 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 3. ✅ **Telas principais:** Home, Explorar (filtros na URL, rolagem infinita), Detalhe, Busca.
 4. ✅ **Identidade visual (letreiro de cinema):** design system, cards-ingresso, cor do pôster, transições.
 5. ✅ **Radar:** schema no banco (Postgres + Drizzle; PGlite local, Neon em produção), tarefa diária, cálculo do que entrou e saiu, tela do painel.
-6. **Meus streamings:** filtro pessoal salvo no navegador.
+6. ✅ **Meus streamings:** filtro pessoal salvo no navegador (sem conta), atalho "Só os meus streamings" no Explorar e destaque "Você assina" na página do título.
 7. **Acabamento:** carregamento, vazio, erro, acessibilidade, Lighthouse acima de 95, testes ponta a ponta.
 8. **Vitrine:** README com GIF, diagrama de arquitetura, decisões técnicas, créditos ao TMDB e ao JustWatch.
 

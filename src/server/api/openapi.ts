@@ -7,6 +7,8 @@ import {
   ProblemSchema,
   ProviderSchema,
   providersQuery,
+  RadarSnapshotSchema,
+  RadarTitleSchema,
   RegionSchema,
   regionsQuery,
   searchQuery,
@@ -31,6 +33,8 @@ const COMPONENTS = [
   AvailabilitySchema,
   TitleDetailsSchema,
   TitlePageSchema,
+  RadarTitleSchema,
+  RadarSnapshotSchema,
   ProblemSchema,
 ];
 
@@ -100,12 +104,12 @@ export function buildOpenApiDocument(serverUrl?: string) {
       title: "Lisoflix API",
       version: "1.0.0",
       description:
-        "Movies and TV shows available on streaming services, by country. " +
+        "Movies and TV shows available on streaming services in Brazil, and what arrived and left each day. " +
         "Data from TMDB (https://www.themoviedb.org) and JustWatch. " +
         "This product uses the TMDB API but is not endorsed or certified by TMDB.",
     },
     servers: serverUrl ? [{ url: serverUrl }] : undefined,
-    tags: [{ name: "Catalog" }, { name: "Reference data" }],
+    tags: [{ name: "Catalog" }, { name: "Radar" }, { name: "Reference data" }],
     paths: {
       "/api/v1/discover": {
         get: {
@@ -138,6 +142,16 @@ export function buildOpenApiDocument(serverUrl?: string) {
               content: { "application/problem+json": { schema: ref("Problem") } },
             },
           },
+        },
+      },
+      "/api/v1/radar": {
+        get: {
+          tags: ["Radar"],
+          summary: "What arrived and left on the big services in Brazil, last 7 days",
+          description:
+            "Built from a daily snapshot of each service's subscription catalog. " +
+            "A title counts as gone only after two consecutive complete snapshots without it.",
+          responses: ok("The latest Radar", ref("RadarSnapshot")),
         },
       },
       "/api/v1/providers": {

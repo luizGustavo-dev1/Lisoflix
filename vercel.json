@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "schedules": {
+    "radar-snapshot": {
+      "schedule": "0 4-7 * * *",
+      "timezone": "America/Sao_Paulo",
+      "path": "/api/radar/sync",
+      "requestMethod": "POST"
+    }
+  }
+}

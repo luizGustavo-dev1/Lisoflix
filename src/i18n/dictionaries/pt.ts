@@ -119,9 +119,17 @@ const pt: Dictionary = {
     arrivals: "Chegaram",
     departures: "Saíram",
     week: "Últimos 7 dias",
-    today: "Hoje",
     noData: "O Radar ainda está coletando fotos do catálogo. Volte amanhã.",
     lastSync: "Última foto: {date}",
+    tracked: "{titles} títulos monitorados em {services} streamings",
+    allServices: "Todos",
+    services: "Streamings",
+    noArrivals: "Nada entrou nesses streamings nos últimos 7 dias.",
+    noDepartures: "Nada saiu desses streamings nos últimos 7 dias.",
+    baseline:
+      "A primeira foto do catálogo foi tirada em {date}. As entradas e saídas aparecem a partir das próximas fotos diárias.",
+    unavailable: "O Radar está fora do ar no momento. Tente de novo mais tarde.",
+    partial: "A última foto ficou incompleta, então nenhuma saída foi confirmada nela.",
     method:
       "Como funciona: todo dia registramos cada título que cada serviço oferece por assinatura e comparamos com o dia anterior. Um título só conta como saída depois de duas fotos completas seguidas sem ele.",
   },

@@ -121,9 +121,17 @@ const en = {
     arrivals: "Arrived",
     departures: "Left",
     week: "Last 7 days",
-    today: "Today",
     noData: "The Radar is still collecting catalog snapshots. Check back tomorrow.",
     lastSync: "Last snapshot: {date}",
+    tracked: "{titles} titles tracked across {services} services",
+    allServices: "All",
+    services: "Services",
+    noArrivals: "Nothing arrived on these services in the last 7 days.",
+    noDepartures: "Nothing left these services in the last 7 days.",
+    baseline:
+      "The first catalog snapshot was taken on {date}. Arrivals and departures show up from the next daily snapshots.",
+    unavailable: "The Radar is down right now. Please try again later.",
+    partial: "The latest snapshot was incomplete, so no departures were confirmed in it.",
     method:
       "How it works: every day we record every title each service offers by subscription and compare it with the previous day. A title only counts as gone after two consecutive complete snapshots without it.",
   },

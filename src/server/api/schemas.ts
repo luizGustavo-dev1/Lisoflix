@@ -11,6 +11,7 @@ import {
   type TitleDetails,
   type TitleSummary,
 } from "@/domain/catalog";
+import type { RadarSnapshot, RadarTitle } from "@/domain/radar";
 import { LANGUAGES } from "@/i18n/config";
 import { TMDB_MAX_PAGE } from "@/server/tmdb/mappers";
 
@@ -188,3 +189,32 @@ export const ProblemSchema = z
     errors: z.array(z.object({ path: z.string(), message: z.string() })).optional(),
   })
   .meta({ id: "Problem", description: "RFC 9457 problem details." });
+
+export const RadarTitleSchema = z
+  .object({
+    id: z.number().int().meta({ description: "TMDB id." }),
+    mediaType: z.enum(MEDIA_TYPES),
+    providerId: z.number().int(),
+    title: z.string().meta({ description: "Title as shown in Brazil." }),
+    originalTitle: z.string(),
+    posterPath: z.string().nullable(),
+    year: z.number().int().nullable(),
+    date: z.string().meta({ description: "Day of the change (YYYY-MM-DD, São Paulo time)." }),
+  })
+  .meta({ id: "RadarTitle" }) satisfies z.ZodType<RadarTitle>;
+
+export const RadarSnapshotSchema = z
+  .object({
+    lastRun: z
+      .object({ day: z.string(), finishedAt: z.string().nullable(), complete: z.boolean() })
+      .nullable()
+      .meta({ description: "Latest finished daily snapshot; null until the first one finishes." }),
+    since: z.string().nullable().meta({ description: "First day of the 7-day window." }),
+    trackingSince: z.string().nullable().meta({ description: "Day of the first finished snapshot." }),
+    arrivals: z.array(RadarTitleSchema),
+    departures: z.array(RadarTitleSchema).meta({
+      description: "Only titles missing from two consecutive complete snapshots.",
+    }),
+    tracked: z.array(z.object({ providerId: z.number().int(), titles: z.number().int() })),
+  })
+  .meta({ id: "RadarSnapshot" }) satisfies z.ZodType<RadarSnapshot>;

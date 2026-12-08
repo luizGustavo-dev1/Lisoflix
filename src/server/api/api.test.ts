@@ -118,6 +118,7 @@ describe("OpenAPI document", () => {
       "/api/v1/discover",
       "/api/v1/genres",
       "/api/v1/providers",
+      "/api/v1/radar",
       "/api/v1/regions",
       "/api/v1/search",
       "/api/v1/titles/{type}/{id}",

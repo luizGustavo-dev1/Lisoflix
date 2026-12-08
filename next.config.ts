@@ -8,6 +8,12 @@ const nextConfig: NextConfig = {
     loader: "custom",
     loaderFile: "./src/lib/tmdb-image-loader.ts",
   },
+  // PGlite (local database) loads WebAssembly at runtime: keep it out of the bundle.
+  serverExternalPackages: ["@electric-sql/pglite"],
+  // Database migrations are read from disk on first connection.
+  outputFileTracingIncludes: {
+    "/**": ["./drizzle/**/*"],
+  },
   experimental: {
     globalNotFound: true,
   },

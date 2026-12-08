@@ -95,6 +95,26 @@ export function createTmdbApi(client: TmdbClient) {
       return mapPage(await client.get("/discover/tv", tvListSchema, params), mapTv);
     },
 
+    /**
+     * One page of a service's subscription catalog, for the Radar snapshot.
+     * Sorted by original title rather than popularity: popularity shifts
+     * while we page through thousands of titles, which would skip some.
+     */
+    async catalogPage(
+      mediaType: MediaType,
+      providerId: number,
+      options: { region: RegionCode; page: number; language?: string },
+    ): Promise<Page<TitleSummary>> {
+      const params = {
+        ...buildDiscoverParams({ mediaType, providers: [providerId], monetization: ["flatrate"], ...options }),
+        sort_by: mediaType === "movie" ? "original_title.asc" : "original_name.asc",
+      };
+      if (mediaType === "movie") {
+        return mapPage(await client.get("/discover/movie", movieListSchema, params), mapMovie);
+      }
+      return mapPage(await client.get("/discover/tv", tvListSchema, params), mapTv);
+    },
+
     /** Movies and TV shows matching a free-text query; people are left out. */
     async search(query: string, options: { page?: number; language?: string } = {}): Promise<Page<TitleSummary>> {
       const raw = await client.get("/search/multi", multiSearchSchema, {

@@ -17,13 +17,16 @@
     "test:contract": "node --env-file-if-exists=.env.local ./node_modules/vitest/vitest.mjs run --config vitest.contract.config.mts"
   },
   "dependencies": {
+    "@tanstack/react-query": "^5.108.7",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "server-only": "^0.0.1",
+    "sharp": "^0.35.6",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^24.19.4",
     "@types/react": "^19",

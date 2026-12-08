@@ -152,6 +152,10 @@ function sharedDetails(details: TmdbMovieDetails | TmdbTvDetails, region: Region
     cast: mapCast(details),
     trailer: pickTrailer(details.videos.results, language),
     availability: mapAvailability(region, details["watch/providers"].results[region]),
+    streamingRegions: Object.entries(details["watch/providers"].results)
+      .filter(([, offers]) => offers.flatrate.length + offers.free.length + offers.ads.length > 0)
+      .map(([code]) => code)
+      .sort(),
   };
 }
 

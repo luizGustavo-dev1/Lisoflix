@@ -93,6 +93,8 @@ export interface TitleDetails extends TitleSummary {
   cast: CastMember[];
   trailer: Trailer | null;
   availability: Availability;
+  /** Countries where the title is included in a subscription, free or with ads. */
+  streamingRegions: RegionCode[];
   recommendations: TitleSummary[];
 }
 

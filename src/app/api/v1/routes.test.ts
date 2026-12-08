@@ -41,11 +41,17 @@ describe("GET /api/v1/discover", () => {
   });
 
   it("rejects invalid input without calling the catalog", async () => {
-    const response = await discover.GET(new Request("https://lisoflix.test/api/v1/discover?type=movie"));
+    const response = await discover.GET(new Request("https://lisoflix.test/api/v1/discover?type=movie&region=brazil"));
 
     expect(response.status).toBe(400);
     expect(response.headers.get("cache-control")).toBe("no-store");
     expect(catalog.discoverTitles).not.toHaveBeenCalled();
+  });
+
+  it("defaults to the Brazilian catalog", async () => {
+    vi.mocked(catalog.discoverTitles).mockResolvedValue({ page: 1, totalPages: 0, totalResults: 0, items: [] });
+    await discover.GET(new Request("https://lisoflix.test/api/v1/discover?type=movie"));
+    expect(catalog.discoverTitles).toHaveBeenCalledWith(expect.objectContaining({ region: "BR" }));
   });
 
   it("hides internal failures behind a 500 problem", async () => {

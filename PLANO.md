@@ -1,7 +1,7 @@
 # Lisoflix — Plano do projeto
 
 > Nome: **Lisoflix**. Plataforma: **somente web**, responsiva (funciona bem no celular pelo navegador), sem app nativo.
-> Catálogo de filmes e séries disponíveis em streaming, em vários países, usando a API do TMDB.
+> Catálogo de todos os filmes e séries disponíveis nos streamings **no Brasil** (nacionais e estrangeiros), usando a API do TMDB.
 
 ## Objetivo
 
@@ -17,7 +17,7 @@ Projeto de **portfólio full-stack**. Quem usa de verdade é o **recrutador, o t
 
 ## Diferencial: o Radar de catálogo
 
-O TMDB informa **onde um título está hoje**, mas **não** informa o que **entrou** ou **saiu** de cada streaming. O Lisoflix tira uma "foto" diária do catálogo de um conjunto controlado (cerca de 5 países × principais streamings), guarda no banco e compara com a foto anterior:
+O TMDB informa **onde um título está hoje**, mas **não** informa o que **entrou** ou **saiu** de cada streaming. O Lisoflix tira uma "foto" diária do catálogo dos principais streamings do Brasil, guarda no banco e compara com a foto anterior:
 
 > **"Esta semana na Netflix BR: 14 títulos chegaram, 9 saíram."**
 
@@ -37,11 +37,11 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 ## Escopo do MVP
 
 1. **Home:** destaques e fileiras por streaming ("Em alta na Netflix", "Novidades no Prime"…).
-2. **Explorar:** grade com rolagem infinita e filtros (país, streaming, tipo de acesso, filme/série, gênero, ano, nota, ordenação). **Os filtros ficam na URL**, então qualquer busca pode ser compartilhada.
-3. **Detalhe:** pôster, trailer, elenco, **onde assistir no país escolhido** (assinatura / aluguel / compra / grátis / com anúncios), títulos semelhantes.
+2. **Explorar:** grade com rolagem infinita e filtros (streaming, tipo de acesso, filme/série, gênero, ano, nota, ordenação). **Os filtros ficam na URL**, então qualquer busca pode ser compartilhada.
+3. **Detalhe:** pôster, trailer, elenco, **onde assistir no Brasil** (assinatura / aluguel / compra / grátis / com anúncios), títulos semelhantes.
 4. **Busca** global com espera curta entre teclas (debounce).
-5. **País** detectado automaticamente pela localização, com seletor para trocar. Interface em **PT e EN**.
-6. **Radar:** o que entrou e saiu por streaming e por país.
+5. **Somente Brasil** (decisão de 2026-12-08: sem seletor de país). Interface em **PT e EN**, URLs `/pt/...` e `/en/...`.
+6. **Radar:** o que entrou e saiu de cada streaming no Brasil.
 7. **Meus streamings:** o visitante marca os serviços que assina e o catálogo inteiro passa a mostrar só o que ele pode assistir. Fica salvo no navegador, sem login.
 
 **Fora do MVP:** contas, listas, avaliações, social, alertas por e-mail.

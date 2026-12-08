@@ -11,6 +11,7 @@ import {
   type TitleDetails,
   type TitleSummary,
 } from "@/domain/catalog";
+import { LANGUAGES } from "@/i18n/config";
 import { TMDB_MAX_PAGE } from "@/server/tmdb/mappers";
 
 /**
@@ -21,9 +22,6 @@ import { TMDB_MAX_PAGE } from "@/server/tmdb/mappers";
  * fail if they ever drift from the domain types the handlers actually return.
  */
 
-export const LANGUAGES = ["pt-BR", "en-US"] as const;
-export type Language = (typeof LANGUAGES)[number];
-
 /* ------------------------------- Requests -------------------------------- */
 
 const language = z.enum(LANGUAGES).default("en-US").meta({ description: "Language for titles and overviews." });
@@ -32,7 +30,11 @@ const region = z
   .string()
   .regex(/^[A-Za-z]{2}$/, "Must be an ISO 3166-1 alpha-2 country code")
   .transform((value) => value.toUpperCase())
-  .meta({ description: "ISO 3166-1 alpha-2 country code.", examples: ["BR"] });
+  .default("BR")
+  .meta({
+    description: "ISO 3166-1 alpha-2 country code. Defaults to Brazil, the catalog the site covers.",
+    examples: ["BR"],
+  });
 
 const mediaType = z.enum(MEDIA_TYPES).meta({ description: "`movie` or `tv`." });
 
@@ -162,6 +164,9 @@ export const TitleDetailsSchema = TitleSummarySchema.extend({
   cast: z.array(PersonSchema.extend({ character: z.string().nullable(), profilePath: z.string().nullable() })),
   trailer: z.object({ key: z.string().meta({ description: "YouTube video key." }), name: z.string() }).nullable(),
   availability: AvailabilitySchema,
+  streamingRegions: z
+    .array(z.string())
+    .meta({ description: "Countries where it streams (subscription, free or ads)." }),
   recommendations: z.array(TitleSummarySchema),
 }).meta({ id: "TitleDetails" }) satisfies z.ZodType<TitleDetails>;
 

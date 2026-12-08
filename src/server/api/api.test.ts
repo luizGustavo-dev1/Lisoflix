@@ -79,7 +79,7 @@ describe("toProblemResponse", () => {
   it("turns validation errors into 400 with per-field errors", async () => {
     const error = (() => {
       try {
-        parseQuery(discoverQuery, url("type=movie"));
+        parseQuery(discoverQuery, url("type=movie&region=brazil"));
       } catch (e) {
         return e;
       }

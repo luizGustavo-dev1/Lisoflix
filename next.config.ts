@@ -1,9 +1,16 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    // TMDB serves pre-sized images; see src/lib/tmdb-image-loader.ts.
+    loader: "custom",
+    loaderFile: "./src/lib/tmdb-image-loader.ts",
+  },
+  experimental: {
+    globalNotFound: true,
+  },
   turbopack: {
     rules: {
       "*.css": {

@@ -12,7 +12,7 @@ with a daily **Catalog Radar** that TMDB itself doesn't offer.
 ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6)
 ![Tests](https://img.shields.io/badge/tests-121%20unit%20·%2023%20e2e-2ea44f)
 
-<!-- LIVE_LINK: added at deploy -->
+**Live demo → [lisoflix-qukd.vercel.app](https://lisoflix-qukd.vercel.app)**
 
 <img src="docs/media/demo.gif" alt="Browsing Lisoflix: the home page, Explore filtered to TV shows, and the Dune title page" width="800" />
 

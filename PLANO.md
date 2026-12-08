@@ -1,6 +1,6 @@
-# Em Cartaz — Plano do projeto
+# Lisoflix — Plano do projeto
 
-> Nome de trabalho: **Em Cartaz** (EN: _Now Showing_).
+> Nome do app: **Lisoflix**.
 > Catálogo de filmes e séries disponíveis em streaming, em vários países, usando a API do TMDB.
 
 ## Objetivo
@@ -17,13 +17,13 @@ Projeto de **portfólio full-stack**. Quem usa de verdade é o **recrutador, o t
 
 ## Diferencial: o Radar de catálogo
 
-O TMDB informa **onde um título está hoje**, mas **não** informa o que **entrou** ou **saiu** de cada streaming. O Em Cartaz tira uma "foto" diária do catálogo de um conjunto controlado (cerca de 5 países × principais streamings), guarda no banco e compara com a foto anterior:
+O TMDB informa **onde um título está hoje**, mas **não** informa o que **entrou** ou **saiu** de cada streaming. O Lisoflix tira uma "foto" diária do catálogo de um conjunto controlado (cerca de 5 países × principais streamings), guarda no banco e compara com a foto anterior:
 
 > **"Esta semana na Netflix BR: 14 títulos chegaram, 9 saíram."**
 
 Isso mostra pipeline de dados, tarefa agendada, modelagem de banco, comparação entre fotos, respeito ao limite de requisições e uma API própria.
 
-## Direção criativa: "Em Cartaz"
+## Direção criativa: letreiro de cinema
 
 Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interface moderna, sem cara de clone da Netflix.
 
@@ -67,7 +67,7 @@ Letreiro de cinema de rua com bilheteria analógica, traduzido para uma interfac
 1. ✅ **Base:** projeto, lint, formatação, CI, camada para falar com o TMDB com tipos e validação, testes com MSW.
 2. **API v1:** `discover`, `search`, `title/:id`, `providers`, `regions`, com cache e documentação OpenAPI.
 3. **Telas principais:** Home, Explorar (filtros na URL, rolagem infinita), Detalhe, Busca.
-4. **Identidade "Em Cartaz":** design system, cards-ingresso, cor do pôster, transições.
+4. **Identidade visual (letreiro de cinema):** design system, cards-ingresso, cor do pôster, transições.
 5. **Radar:** schema no banco, tarefa diária, cálculo do que entrou e saiu, tela do painel.
 6. **Meus streamings:** filtro pessoal salvo no navegador.
 7. **Acabamento:** carregamento, vazio, erro, acessibilidade, Lighthouse acima de 95, testes ponta a ponta.
